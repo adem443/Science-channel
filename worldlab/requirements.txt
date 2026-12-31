@@ -1,0 +1,7 @@
+bpy==5.3.1
+numpy
+scipy
+pillow
+soundfile
+kokoro-onnx
+sherpa-onnx

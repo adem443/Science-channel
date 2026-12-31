@@ -1,0 +1,4 @@
+__pycache__/
+runs/*/frames/
+runs/*/preview/
+runs/*/audio/*.wav

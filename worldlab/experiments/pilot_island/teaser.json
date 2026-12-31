@@ -1,0 +1,153 @@
+{
+ "title": "I Gave 100 Humans an Island With Unlimited Food",
+ "voice": "am_michael",
+ "speed": 0.98,
+ "fps": 30,
+ "tail": 1.5,
+ "claims": [
+  "founders == 100",
+  "years == 1000",
+  "villages_200 == 7",
+  "war_year == 219",
+  "forest_q_year == 549",
+  "plague_year == 906",
+  "4000 < plague_dead < 4500",
+  "islands == 16 and islands_war == islands"
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "pre": 0.35,
+   "post": 0.35,
+   "say": [
+    "One hundred people.",
+    "One island.",
+    "And food that never runs out."
+   ]
+  },
+  {
+   "id": "s2",
+   "pre": 0.15,
+   "post": 0.35,
+   "say": [
+    "I removed hunger from a simulated world,",
+    "and let it run for a thousand years."
+   ]
+  },
+  {
+   "id": "s3",
+   "pre": 0.35,
+   "post": 0.45,
+   "say": [
+    "For two centuries, they simply grew.",
+    "One village became seven."
+   ]
+  },
+  {
+   "id": "s4",
+   "pre": 0.45,
+   "post": 0.75,
+   "say": [
+    "Then, in year two nineteen, two villages went to war.",
+    "Not over food.",
+    "Over wood."
+   ]
+  },
+  {
+   "id": "s5",
+   "pre": 0.45,
+   "post": 0.8,
+   "say": [
+    "By year five forty-nine,",
+    "three quarters of the forest was gone."
+   ]
+  },
+  {
+   "id": "s6",
+   "pre": 0.6,
+   "post": 0.7,
+   "say": [
+    "In nine oh six, a single plague",
+    "killed more than four thousand people."
+   ]
+  },
+  {
+   "id": "s7",
+   "pre": 0.5,
+   "post": 0.3,
+   "say": [
+    "I ran this on sixteen different islands.",
+    "Nobody ever went hungry.",
+    "And war came to every single one."
+   ]
+  }
+ ],
+ "edit": {
+  "accent": [
+   255,
+   196,
+   92
+  ],
+  "transitions": {
+   "s3": "dissolve",
+   "s5": "flash",
+   "s6": "dissolve",
+   "s7": "dissolve"
+  },
+  "hud": {
+   "s1": {
+    "years": [
+     0,
+     0
+    ]
+   },
+   "s3": {
+    "years": [
+     0,
+     200
+    ],
+    "t0": 0.3,
+    "t1": 1.467
+   },
+   "s4": {
+    "years": [
+     219,
+     219
+    ]
+   },
+   "s5": {
+    "years": [
+     219,
+     549
+    ],
+    "t0": 0.1,
+    "t1": 1.067
+   },
+   "s6": {
+    "years": [
+     906,
+     906
+    ]
+   },
+   "s7": {
+    "years": [
+     1000,
+     1000
+    ]
+   }
+  },
+  "cards": [
+   {
+    "shot": "s2",
+    "from": 0.4,
+    "to": 5.3,
+    "text": "A digital experiment. Results depend on the model’s assumptions.",
+    "x": 0.5,
+    "y": 0.075,
+    "anchor": "ms",
+    "size": 30,
+    "w": 500
+   }
+  ]
+ }
+}

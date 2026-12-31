@@ -1,0 +1,15 @@
+{
+ "name": "unlimited_food",
+ "seed": 1,
+ "years": 1000,
+ "founders": 100,
+ "food_per_person": "inf",
+ "base_fertility": 0.3,
+ "epidemic_rate": 1.0,
+ "war": true,
+ "disasters": true,
+ "timber_per_head": 0.45,
+ "innovation": 1.0,
+ "comfort_density": 110.0,
+ "max_agents": 120000
+}
