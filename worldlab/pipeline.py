@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent; STAGES = ["sim", "voice", "score", "rend
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("episode"); a.add_argument("cut"); a.add_argument("--from", dest="start", choices=STAGES); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("episode"); a.add_argument("cut"); a.add_argument("--from", dest="start", choices=STAGES); a.add_argument("--until", choices=STAGES, default="qc"); a = a.parse_args()
     run = ROOT / "runs" / a.episode; spec = json.loads((ROOT / "experiments" / a.episode / f"{a.cut}.json").read_text()); force = STAGES[STAGES.index(a.start):] if a.start else []
     mod = lambda m, *x: subprocess.run([sys.executable, "-m", m, a.episode, a.cut, *x], cwd=ROOT).returncode
     def todo(stage, *files): r = stage in force or not all((run / f).exists() for f in files); print(f"[{stage}]", "run" if r else "cached", flush=True); return r
@@ -25,6 +25,7 @@ def main():
         from worldlab.audio import voice; voice.synth(spec, run / "audio")
     if todo("score", "audio/mix_raw.wav"):
         from worldlab.audio import score; score.mix(run / "audio")
+    if STAGES.index(a.until) < STAGES.index("render"): return
     print("[render] resumes per frame", flush=True)
     if mod("worldlab.render.run_episode"): sys.exit("render failed")
     out = run / f"{a.episode}_{a.cut}.mp4"
