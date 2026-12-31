@@ -107,6 +107,10 @@ jobs:
           if [ "$SMOKE" = true ]; then python -m worldlab.edit.assemble "$E" "$C" --step 60 --h 360; else python -m worldlab.edit.assemble "$E" "$C"; fi
       - uses: actions/upload-artifact@v4
         with: { name: video, path: "worldlab/runs/*/*_*.*", retention-days: 14 }
+      - name: Smoke test of the release step (draft, delete by hand)
+        if: github.event_name == 'push'
+        env: { E: "${{ needs.gate.outputs.episode }}", C: "${{ needs.gate.outputs.cut }}", GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "smoke-$GITHUB_RUN_ID" --draft --target "$GITHUB_SHA" --title "smoke test" --notes "Pipeline test, safe to delete." "runs/$E/${E}_${C}.mp4"
       - name: Quality gate, then draft release
         if: github.event_name != 'push'
         env: { E: "${{ needs.gate.outputs.episode }}", C: "${{ needs.gate.outputs.cut }}", GH_TOKEN: "${{ github.token }}", TAG: "${{ needs.gate.outputs.tag }}" }
